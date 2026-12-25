@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>西南大学查寝打卡 · 状态</title>
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#eef3fb; --card:#ffffff; --ink:#12203a; --muted:#64748b; --line:#e5ecf6;
+  --blue:#2563eb; --blue-soft:#e8f0fe;
+  --ok:#059669; --ok-soft:#e7f7f1; --warn:#b45309; --warn-soft:#fdf3e3;
+  --bad:#dc2626; --bad-soft:#fdecec;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:radial-gradient(1200px 500px at 50% -10%, #dbe8ff 0%, var(--bg) 60%) no-repeat, var(--bg);
+  color:var(--ink); min-height:100vh; padding:14px 14px calc(24px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:520px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 14px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(180deg,#3b82f6,#1d4ed8);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;letter-spacing:.5px;box-shadow:0 6px 14px rgba(37,99,235,.35)}
+.brand h1{font-size:16px;margin:0;line-height:1.25}
+.brand p{margin:2px 0 0;font-size:11px;color:var(--muted)}
+.clock{text-align:right;flex:none}
+.clock .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px}
+.clock .w{font-size:11px;color:var(--muted);margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.06);padding:16px;margin-bottom:14px}
+.hero{display:flex;align-items:center;gap:14px}
+.icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:26px;flex:none}
+.icon.ok{background:var(--ok-soft);color:var(--ok)}
+.icon.warn{background:var(--warn-soft);color:var(--warn)}
+.icon.bad{background:var(--bad-soft);color:var(--bad)}
+.icon.none{background:var(--blue-soft);color:var(--blue)}
+.hero .txt{min-width:0}
+.hero .label{font-size:22px;font-weight:800;line-height:1.2}
+.hero .msg{font-size:13px;color:var(--muted);margin-top:4px;word-break:break-all}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tile{background:#f7faff;border:1px solid var(--line);border-radius:12px;padding:9px 11px;min-width:0}
+.tile .k{font-size:11px;color:var(--muted)}
+.tile .v{font-size:13.5px;font-weight:650;margin-top:3px;word-break:break-all;font-variant-numeric:tabular-nums}
+.tile.full{grid-column:1/-1}
+.actions{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:active{transform:translateY(1px)}
+h2{font-size:13px;margin:0 0 10px;color:var(--muted);font-weight:600;letter-spacing:.5px;display:flex;justify-content:space-between;align-items:center}
+h2 span{font-weight:500;font-size:11px}
+.hist{display:flex;flex-direction:column}
+.hrow{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;border-top:1px dashed var(--line)}
+.hrow:first-child{border-top:none}
+.pill{flex:none;min-width:56px;text-align:center;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.none{background:var(--blue-soft);color:var(--blue)}
+.hrow .ht{min-width:0}
+.hrow .ht .a{font-size:13px;font-weight:600}
+.hrow .ht .b{font-size:11px;color:var(--muted);margin-top:2px}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:16px 0}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:4px 0 8px;line-height:1.7}
+footer code{font-size:11px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:5px;vertical-align:1px}
+.dot.warn{background:var(--warn)} .dot.bad{background:var(--bad)} .dot.none{background:var(--blue)}
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">SWU</div>
+      <div>
+        <h1>西南大学查寝打卡</h1>
+        <p>GitHub Actions · 每 5 分钟轮询</p>
+      </div>
+    </div>
+    <div class="clock">
+      <div class="t" id="clock">--:--:--</div>
+      <div class="w" id="win">北京时间</div>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="hero">
+      <div class="icon none" id="heroIcon">…</div>
+      <div class="txt">
+        <div class="label" id="heroLabel">加载中</div>
+        <div class="msg" id="heroMsg">正在读取状态数据…</div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="tile"><div class="k">任务发布</div><div class="v" id="tPublished">—</div></div>
+      <div class="tile"><div class="k">今日完成</div><div class="v" id="tDone">—</div></div>
+      <div class="tile"><div class="k">最近检查</div><div class="v" id="tLast">—</div></div>
+      <div class="tile"><div class="k">今日尝试次数</div><div class="v" id="tAttempts">—</div></div>
+      <div class="tile full"><div class="k">下一步</div><div class="v" id="tNext">—</div></div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" id="btnRun" href="#" target="_blank" rel="noopener">查看签到日志</a>
+      <button class="btn" id="btnRefresh" type="button">刷新状态</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>运行记录 <span id="histCount"></span></h2>
+    <div class="hist" id="hist"><div class="empty">暂无记录</div></div>
+  </section>
+
+  <footer>
+    <div>数据源：GitHub 公共仓库 <code>swu-checkin-status/status.json</code></div>
+    <div>每 30 秒自动刷新 · 只展示脱敏信息</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const CODES = {
+    0:{label:'任务未发布', icon:'⏳', cls:'none'},
+    1:{label:'签到成功', icon:'✓', cls:'ok'},
+    2:{label:'已签到', icon:'✓', cls:'ok'},
+    3:{label:'登录失败', icon:'!', cls:'bad'},
+    4:{label:'网络异常', icon:'!', cls:'bad'},
+    5:{label:'请假无需签到', icon:'✓', cls:'ok'},
+    6:{label:'无法反推宿舍', icon:'!', cls:'bad'}
+  };
+  const DONE = new Set([1,2,5]);
+  const PROJECT_URL = 'https://github.com/Leam231/swu-checkin';
+
+  const $ = id => document.getElementById(id);
+
+  function parseStamp(s){
+    const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/.exec(s||'');
+    if(!m) return null;
+    return new Date(+m[1], +m[2]-1, +m[3], +m[4], +m[5], +(m[6]||0));
+  }
+  function nowBJ(){
+    const f = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+    const p = {}; f.formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+    return new Date(+p.year, +p.month-1, +p.day, +p.hour, +p.minute, +p.second);
+  }
+  const pad = n => String(n).padStart(2,'0');
+  function fmtClock(d){ return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()); }
+  function fmtShort(d){ return pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes()); }
+  function minsAgo(d, now){ return Math.max(0, Math.round((now - d)/60000)); }
+  function humanAgo(m){ if(m<1) return '刚刚'; if(m<60) return m+' 分钟前'; const h=Math.floor(m/60); if(h<24) return h+' 小时前'; return Math.floor(h/24)+' 天前'; }
+
+  function windowInfo(now){
+    // 轮询窗口：北京 21:00–23:55（每 5 分钟一次）
+    const sec = now.getHours()*3600 + now.getMinutes()*60 + now.getSeconds();
+    const start = 21*3600, end = 23*3600 + 55*60;
+    return { start, end, sec, inWindow: sec >= start && sec < end };
+  }
+
+  function nextPollText(now, done){
+    if(done) return '已停止（今日已完成，后续触发会直接跳过）';
+    const w = windowInfo(now);
+    if(w.inWindow){
+      const next = Math.ceil((w.sec+1)/300)*300;
+      const waitMin = Math.max(1, Math.round((next-w.sec)/60));
+      return '约 '+waitMin+' 分钟后（GitHub 可能延迟 0–10 分钟）';
+    }
+    return w.sec < w.start ? '今天 21:00 开始轮询' : '已结束，明天 21:00 继续';
+  }
+
+  function render(doc){
+    const now = nowBJ();
+    const accounts = (doc && doc.accounts) || {};
+    const names = Object.keys(accounts);
+    if(!names.length){
+      $('heroIcon').className = 'icon none'; $('heroIcon').textContent = '…';
+      $('heroLabel').textContent = '暂无账号数据';
+      $('heroMsg').textContent = '定时任务运行后会自动写入状态';
+      ['tPublished','tDone','tLast','tAttempts','tNext'].forEach(id=>$(id).textContent='—');
+      $('hist').innerHTML = '<div class="empty">暂无记录</div>';
+      $('histCount').textContent = '';
+      return;
+    }
+    const a = accounts[names[0]];
+    const code = Number(a.status);
+    const meta = CODES[code] || {label:'状态未知', icon:'?', cls:'bad'};
+    const done = !!a.done || DONE.has(code);
+    const last = parseStamp(a.last_check);
+    const sameDay = last && last.getDate()===now.getDate() && last.getMonth()===now.getMonth() && last.getFullYear()===now.getFullYear();
+
+    $('heroIcon').className = 'icon ' + meta.cls;
+    $('heroIcon').textContent = meta.icon;
+    $('heroLabel').textContent = meta.label;
+    $('heroMsg').textContent = a.message || '';
+
+    const pub = a.published === true ? '已发布' : a.published === false ? '未发布' : '暂无法判断';
+    $('tPublished').textContent = pub;
+    $('tDone').textContent = done ? '是' : '否';
+    $('tLast').textContent = last ? fmtShort(last) + ' · ' + humanAgo(minsAgo(last, now)) : '—';
+    $('tAttempts').textContent = sameDay ? (a.attempts_today||0) + ' 次' : '0 次';
+    $('tNext').textContent = nextPollText(now, done);
+    $('btnRun').href = a.run_url || (PROJECT_URL + '/actions');
+
+    const hist = (a.history || []).slice().reverse();
+    const el = $('hist');
+    if(!hist.length){ el.innerHTML = '<div class="empty">暂无记录</div>'; $('histCount').textContent=''; }
+    else {
+      $('histCount').textContent = '最近 ' + hist.length + ' 条';
+      el.innerHTML = hist.map(h=>{
+        const c = CODES[Number(h.status)] || {label:'未知', cls:'bad'};
+        const stamp = parseStamp(h.time + (h.date ? '' : ''));
+        const t = stamp ? fmtShort(stamp) : (h.time||'');
+        return '<div class="hrow">' +
+          '<span class="pill '+c.cls+'">'+c.label+'</span>' +
+          '<div class="ht"><div class="a">'+(h.message||'')+'</div>' +
+          '<div class="b">'+t+' · 状态码 '+(h.status ?? '?')+'</div></div></div>';
+      }).join('');
+    }
+  }
+
+  function renderClock(){
+    const now = nowBJ();
+    $('clock').textContent = fmtClock(now);
+    const w = windowInfo(now);
+    const dotCls = w.inWindow ? 'dot' : 'dot warn';
+    if(!w.inWindow){
+      // 非窗口时间提示
+      $('win').innerHTML = '<span class="'+dotCls+'"></span>' + (w.sec < w.start ? '等待 21:00' : '今日已结束');
+    } else {
+      $('win').innerHTML = '<span class="'+dotCls+'"></span>轮询窗口内';
+    }
+  }
+
+  let loading = false;
+  async function refresh(){
+    if(loading) return; loading = true;
+    const r = $('btnRefresh'); r.classList.add('spin');
+    try {
+      const res = await fetch('./status.json?t=' + Date.now(), {cache:'no-store'});
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      const doc = await res.json();
+      render(doc);
+    } catch(e){
+      if(!$('heroLabel').textContent || $('heroLabel').textContent === '加载中'){
+        $('heroLabel').textContent = '状态加载失败';
+        $('heroMsg').textContent = '网络异常，稍后自动重试（' + (e && e.message ? e.message : 'error') + '）';
+        $('heroIcon').className = 'icon bad'; $('heroIcon').textContent = '!';
+      }
+    } finally {
+      loading = false; r.classList.remove('spin');
+    }
+  }
+
+  $('btnRefresh').addEventListener('click', refresh);
+  setInterval(renderClock, 1000);
+  renderClock();
+  refresh();
+  setInterval(refresh, 30000);
+})();
+</script>
+</body>
+</html>
