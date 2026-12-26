@@ -103,7 +103,6 @@ footer code{font-size:11px}
       <div class="tile"><div class="k">今日完成</div><div class="v" id="tDone">—</div></div>
       <div class="tile"><div class="k">最近检查</div><div class="v" id="tLast">—</div></div>
       <div class="tile"><div class="k">今日尝试次数</div><div class="v" id="tAttempts">—</div></div>
-      <div class="tile"><div class="k">23:00 邮件提醒</div><div class="v" id="tRemind">—</div></div>
       <div class="tile full"><div class="k">下一步</div><div class="v" id="tNext">—</div></div>
     </div>
     <div class="actions">
@@ -203,9 +202,6 @@ footer code{font-size:11px}
     $('tDone').textContent = done ? '是' : '否';
     $('tLast').textContent = last ? fmtShort(last) + ' · ' + humanAgo(minsAgo(last, now)) : '—';
     $('tAttempts').textContent = sameDay ? (a.attempts_today||0) + ' 次' : '0 次';
-    const todayStr = now.getFullYear() + '-' + pad(now.getMonth()+1) + '-' + pad(now.getDate());
-    $('tRemind').textContent = a.reminder_sent === todayStr ? '已发送'
-      : (done ? '无需发送' : (now.getHours()>=23 ? '待发送' : '23:00 检查'));
     $('tNext').textContent = nextPollText(now, done);
     $('btnRun').href = a.run_url || (PROJECT_URL + '/actions');
 
