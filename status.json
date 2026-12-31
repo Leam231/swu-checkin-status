@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T21:53:23+08:00",
+  "updated_at": "2026-12-31T22:42:18+08:00",
   "timezone": "Asia/Shanghai",
   "repo": "https://github.com/Leam231/swu-checkin",
   "accounts": {
@@ -10,10 +10,10 @@
       "message": "今日无签到记录",
       "published": false,
       "done": false,
-      "last_check": "2026-12-31 21:53:23",
+      "last_check": "2026-12-31 22:42:18",
       "masked_username": "22****83",
-      "attempts_today": 2,
-      "run_url": "https://github.com/Leam231/swu-checkin/actions/runs/52976599937",
+      "attempts_today": 3,
+      "run_url": "https://github.com/Leam231/swu-checkin/actions/runs/52983770338",
       "history": [
         {
           "date": "2026-12-31",
@@ -24,6 +24,12 @@
         {
           "date": "2026-12-31",
           "time": "2026-12-31 21:53:23",
+          "status": 0,
+          "message": "今日无签到记录"
+        },
+        {
+          "date": "2026-12-31",
+          "time": "2026-12-31 22:42:18",
           "status": 0,
           "message": "今日无签到记录"
         }
